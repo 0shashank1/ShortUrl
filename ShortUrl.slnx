@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ShortUrl.Api/ShortUrl.Api.csproj" />
+  <Project Path="ShortUrl.Application/ShortUrl.Application.csproj" />
+  <Project Path="ShortUrl.Contracts/ShortUrl.Contracts.csproj" />
+  <Project Path="ShortUrl.Domain/ShortUrl.Domain.csproj" />
+  <Project Path="ShortUrl.Infrastructure/ShortUrl.Infrastructure.csproj" />
+</Solution>

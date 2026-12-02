@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>5a6e6348-f0ac-4013-8f6d-582de0490bad</UserSecretsId>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShortUrl.Contracts\ShortUrl.Contracts.csproj" />
+    <ProjectReference Include="..\ShortUrl.Application\ShortUrl.Application.csproj" />
+    <ProjectReference Include="..\ShortUrl.Infrastructure\ShortUrl.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

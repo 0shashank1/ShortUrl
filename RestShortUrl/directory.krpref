@@ -1,0 +1,11 @@
+{
+  "settings": [
+    {
+      "options": {
+        "rest": {
+          "endpoint": "htt:/localhost:5800"
+        }
+      }
+    }
+  ]
+}
