@@ -1,5 +1,7 @@
+using ErrorOr;
 using ShortUrl.Application.Common.Interfaces.Authentication;
 using ShortUrl.Application.Common.Interfaces.Persistence;
+using ShortUrl.Domain.Common.Errors;
 using ShortUrl.Domain.Entities;
 
 namespace ShortUrl.Application.Services.Authentication;
@@ -13,18 +15,19 @@ public class AutheticationService(IJwtTokwnGenerator jwtTokenGenerator, IUserRep
 
 
 
-    public AuthenticationResult Login(string email, string password)
+    public ErrorOr<AuthenticationResult> Login(string email, string password)
     {
         //1. validate the user exists.
         if (_userRepository.GetUserByEmail(email) is not User user)
         {
-            throw new Exception("user with given mail doesnt exist.");
+            return Errors.Authentication.InvalidCredentials;
+
         }
 
         //2. validate the password is correct.
         if(user.Password != password)
         {
-            throw new Exception("invalid password");
+            return Errors.Authentication.InvalidCredentials;
         }
 
         //3. create jwt token.
@@ -35,13 +38,13 @@ public class AutheticationService(IJwtTokwnGenerator jwtTokenGenerator, IUserRep
         );
     }
 
-    public AuthenticationResult Register(string firstName, string lastName, string email, string password)
+    public ErrorOr<AuthenticationResult> Register(string firstName, string lastName, string email, string password)
     {
         //1. validate the user doesnt exist.
 
         if (_userRepository.GetUserByEmail(email) is not null)
         {
-            throw new Exception("user exists, please login");
+           return Errors.User.DuplicateEmail;
         }
 
         //2. create a user (generate a unique id and persist to the db)

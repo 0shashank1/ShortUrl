@@ -1,12 +1,12 @@
-using ShortUrl.Contracts.Authentication;
+using ErrorOr;
 using Microsoft.AspNetCore.Mvc;
 using ShortUrl.Application.Services.Authentication;
+using ShortUrl.Contracts.Authentication;
 
 namespace ShortUrl.Api.Controllers;
 
-[ApiController]
 [Route("auth")]
-public class AuthenticationController(IAutheticationService authenticationService) : ControllerBase
+public class AuthenticationController(IAutheticationService authenticationService) : ApiController
 {
     private readonly IAutheticationService _authenticationService = authenticationService;
 
@@ -18,23 +18,20 @@ public class AuthenticationController(IAutheticationService authenticationServic
             return BadRequest();
 
 
-        var authResult = _authenticationService.Register(
+        ErrorOr<AuthenticationResult> registerResult = _authenticationService.Register(
             request.FirstName,
             request.LastName,
             request.Email,
             request.Password
         );
 
-        var response = new AuthenticationResponse(
-            authResult.User.Id,
-            authResult.User.FirstName,
-            authResult.User.LastName,
-            authResult.User.Email,
-            authResult.Token
+        return registerResult.Match(
+            authResult => Ok(MapAuthResult(authResult)),
+            errors => Problem(errors)
         );
 
-        return Ok(response);
     }
+
 
     [HttpPost("login")]
     public IActionResult Login(LoginRequest request)
@@ -47,6 +44,18 @@ public class AuthenticationController(IAutheticationService authenticationServic
             request.Password
         );
 
+        return authResult.Match(
+            authResult => Ok(MapAuthResult(authResult)),
+            errors => Problem(errors)
+        );
+
+    }
+
+
+
+
+    private static AuthenticationResponse MapAuthResult(AuthenticationResult authResult)
+    {
         var response = new AuthenticationResponse(
             authResult.User.Id,
             authResult.User.FirstName,
@@ -54,8 +63,7 @@ public class AuthenticationController(IAutheticationService authenticationServic
             authResult.User.Email,
             authResult.Token
         );
-
-        return Ok(response);
+        return response;
     }
 
 
