@@ -1,29 +1,35 @@
 using ErrorOr;
 using Microsoft.AspNetCore.Mvc;
-using ShortUrl.Application.Services.Authentication;
 using ShortUrl.Contracts.Authentication;
+using MediatR;
+using ShortUrl.Application.Authentication.Commands.Register;
+using ShortUrl.Application.Authentication.Common;
+using ShortUrl.Application.Authentication.Queries.Login;
+
 
 namespace ShortUrl.Api.Controllers;
 
 [Route("auth")]
-public class AuthenticationController(IAutheticationService authenticationService) : ApiController
+public class AuthenticationController(ISender mediator) : ApiController
 {
-    private readonly IAutheticationService _authenticationService = authenticationService;
+
+    private readonly ISender _mediator = mediator;
 
 
     [HttpPost("register")]
-    public IActionResult Register(RegisterRequest request)
+    public async Task<IActionResult> Register(RegisterRequest request)
     {
         if (request is null)
             return BadRequest();
 
-
-        ErrorOr<AuthenticationResult> registerResult = _authenticationService.Register(
+        var command = new RegisterCommand(
             request.FirstName,
             request.LastName,
             request.Email,
             request.Password
         );
+
+        ErrorOr<AuthenticationResult> registerResult = await _mediator.Send(command);
 
         return registerResult.Match(
             authResult => Ok(MapAuthResult(authResult)),
@@ -34,15 +40,16 @@ public class AuthenticationController(IAutheticationService authenticationServic
 
 
     [HttpPost("login")]
-    public IActionResult Login(LoginRequest request)
+    public async Task<IActionResult> Login(LoginRequest request)
     {
         if (request is null)
             return BadRequest();
 
-        var authResult = _authenticationService.Login(
+        var query = new LoginQuery(
             request.Email,
             request.Password
         );
+        var authResult = await _mediator.Send(query);
 
         return authResult.Match(
             authResult => Ok(MapAuthResult(authResult)),

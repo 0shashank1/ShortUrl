@@ -1,6 +1,6 @@
 using ShortUrl.Domain.Entities;
 
-namespace ShortUrl.Application.Services.Authentication;
+namespace ShortUrl.Application.Authentication.Common;
 
 public record AuthenticationResult
 (

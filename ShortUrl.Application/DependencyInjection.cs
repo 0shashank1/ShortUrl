@@ -1,14 +1,18 @@
 using Microsoft.Extensions.DependencyInjection;
-using ShortUrl.Application.Services.Authentication;
+
 
 namespace ShortUrl.Application;
 
 public static class DependencyInjection
 {
 
-    public static IServiceCollection AddApplication(this IServiceCollection services){
-        services.AddScoped<IAutheticationService, AutheticationService>();
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
 
+
+        services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(
+                typeof(DependencyInjection).Assembly));
 
         return services;
     }

@@ -9,7 +9,7 @@ using ShortUrl.Domain.Entities;
 
 namespace ShortUrl.Infrastructure.Authentication;
 
-public class JwtTokenGenerator(IDateTimeProvider dateTimeProvider, IOptions<JwtSettings> jwtSettings) : IJwtTokwnGenerator
+public class JwtTokenGenerator(IDateTimeProvider dateTimeProvider, IOptions<JwtSettings> jwtSettings) : IJwtTokenGenerator
 {
     private readonly JwtSettings _jwtSettings = jwtSettings.Value;
     private readonly IDateTimeProvider _dateTimeProvider = dateTimeProvider;
